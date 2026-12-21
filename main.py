@@ -10,8 +10,10 @@ Strategy (paper capital only, long only, 72h final window in mind):
      SOL/RAY core) so an up window is captured from the first fill
      instead of waiting for a signal that arrives after the move; the
      remaining 15% is added once the basket confirms it is not falling.
-  2. Per-position trailing stop: sell a holding whose close falls 6% below
-     its peak close since entry; that symbol cools down for 12 bars.
+  2. Per-position trailing stop: sell a holding whose close falls 2.5%
+     below its peak close since entry; that symbol cools down for 24 bars.
+     Tight exits plus a long cooldown keep a falling window from being
+     re-bought bar after bar, which is where the loose 6% stop bled.
   3. Concentration at bar 24 (and bar 48 only on a wide spread): sell every
      holding outside the top-4 by trailing-24h return, then next bar buy
      the top-4 up to 24.5% each (sells do not fund buys in the same reply,
@@ -41,14 +43,14 @@ TILT = {
     "WETH": 0.0,
 }
 TARGET_CAP = 0.245          # just under the 25% max-weight cap
-TRAIL_STOP = 0.94           # sell below 94% of peak close since entry
-COOLDOWN_BARS = 12
+TRAIL_STOP = 0.975          # sell below 97.5% of peak close since entry
+COOLDOWN_BARS = 24
 CONCENTRATE_AT = 24
 CONCENTRATE_AGAIN_AT = 48
 CONCENTRATE_SPREAD = 0.06   # bar-48 repeat needs a 6% top-to-bottom spread
 BREAKER_DRAWDOWN = 0.07     # basket -7% from peak cuts exposure
 BREAKER_KEEP = 0.30         # keep 30% of each position's weight
-BREAKER_REBOUND = 0.025     # re-enter after +2.5% off the trough
+BREAKER_REBOUND = 0.01      # re-enter after +1% off the trough
 BREAKER_GAP_BARS = 24
 BREAKER_MAX_EPISODES = 2    # later drawdowns are ridden, not whipsawed
 LATE_NO_BUY_AFTER = 66
